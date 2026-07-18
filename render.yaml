@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: million-items-fullstack
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    autoDeployTrigger: off
