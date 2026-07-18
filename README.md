@@ -31,54 +31,36 @@ Fullstack-приложение по тестовому заданию: вирт�
 
 ## Запуск
 
-Требуется Node.js 20.19+ или 22.12+.
+Основной способ запуска — Docker:
 
 ```bash
-make install
-make dev
+make up
 ```
 
-- frontend: `http://localhost:5173`;
-- backend: `http://localhost:3000`.
-
-Production-сборка:
+Приложение будет доступно на `http://localhost:3000`. Остановка и просмотр
+логов:
 
 ```bash
-npm run build
-npm start
-```
-
-После сборки всё приложение доступно на `http://localhost:3000`.
-
-Docker:
-
-```bash
-make init
+make logs
+make down
 ```
 
 ## Проверки
 
-Все локальные и Docker-команды собраны в `Makefile`:
+Перед первой локальной проверкой установите зависимости и Chromium, затем
+запустите единый quality gate:
 
 ```bash
-make help          # список команд
-make qa            # быстрый обязательный quality gate
-make qa-full       # quality gate + Playwright e2e
-make lint-fix      # безопасные автоисправления ESLint
-make format        # форматирование Prettier
+npm ci
+npx playwright install chromium
+make qa
 ```
 
 `make qa` последовательно запускает строгий TypeScript, type-aware ESLint,
 проверку форматирования Prettier, поиск мёртвого кода и лишних зависимостей через
-Knip, unit/integration-тесты Vitest и production-сборку. `make qa-full`
-дополнительно выполняет браузерный Playwright-сценарий.
-
-Эквиваленты PHP-инструментов из референсного проекта:
-
-- PHP-CS-Fixer → Prettier (`make format-check`, `make format`);
-- PHPStan → strict TypeScript и type-aware ESLint (`make typecheck`, `make lint`);
-- Rector → ESLint autofix и Knip (`make lint-fix`, `make deadcode`);
-- Composer audit → npm audit (`make audit`).
+Knip, unit/integration-тесты Vitest, production-сборку и браузерный
+Playwright-сценарий. Отдельные команды для каждого инструмента остаются в
+`package.json` и не дублируются в Makefile.
 
 Тесты проверяют:
 
@@ -100,11 +82,6 @@ Playwright e2e дополнительно проверяет полный пол
 выбор, DnD при активном фильтре и восстановление серверного порядка после
 обновления страницы. Тест поднимает отдельный чистый сервер на порту `3100`,
 поэтому запущенное приложение на `3000` и его общее состояние ему не мешают.
-Перед первым запуском установите Chromium:
-
-```bash
-npx playwright install chromium
-```
 
 ## API
 
